@@ -1,0 +1,57 @@
+# FurrOS minimal bar — i3status-rust
+# Reload after edits: Mod+Shift+R (restart i3) or: i3-msg restart
+
+icons_format = "{icon}"
+
+[theme]
+theme = "furros"
+
+[icons]
+icons = "material-nf"
+
+# CPU usage
+[[block]]
+block = "cpu"
+interval = 2
+format = " $icon $utilization.eng(w:2) "
+info_cpu = 40
+warning_cpu = 70
+critical_cpu = 90
+
+# RAM usage
+[[block]]
+block = "memory"
+interval = 5
+format = " $icon $mem_used_percents.eng(w:2) "
+warning_mem = 80
+critical_mem = 95
+
+# Battery
+[[block]]
+block = "battery"
+interval = 30
+format = " $icon $percentage "
+charging_format = " $icon $percentage "
+full_format = " $icon $percentage "
+empty_format = " $icon $percentage "
+not_charging_format = " $icon $percentage "
+missing_format = ""
+
+# Network: SSID only, or Wired/Offline
+[[block]]
+block = "net"
+interval = 5
+format = " $icon {$ssid|Wired} "
+inactive_format = " $icon Offline "
+missing_format = ""
+
+# Volume (right click = mute, scroll = volume)
+[[block]]
+block = "sound"
+format = " $icon {$volume.eng(w:2) |}"
+
+# 12-hour clock with weekday
+[[block]]
+block = "time"
+interval = 5
+format = " $icon $timestamp.datetime(f:'%a %I:%M %p') "

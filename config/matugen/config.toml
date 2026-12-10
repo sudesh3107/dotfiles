@@ -1,0 +1,49 @@
+# FurrOS dynamic theming — palette generated from the current wallpaper.
+# Run: furros-theme [image]
+[config]
+version_check = false
+caching = false
+prefer = "saturation"
+
+# Wallpaper setting stays with furros-set-wallpaper / furros-wallpaper;
+# this config only writes color files.
+
+[templates.i3_bar]
+input_path = '~/.config/matugen/templates/i3-bar.conf'
+output_path = '~/.config/i3/theme/bar.conf'
+
+[templates.i3_client]
+input_path = '~/.config/matugen/templates/i3-client.conf'
+output_path = '~/.config/i3/theme/client-colors.conf'
+
+[templates.i3status]
+input_path = '~/.config/matugen/templates/i3status-theme.toml'
+output_path = '~/.config/i3status-rust/themes/furros.toml'
+
+[templates.kitty]
+input_path = '~/.config/matugen/templates/kitty-ui.conf'
+output_path = '~/.config/kitty/theme-ui.conf'
+
+[templates.alacritty]
+input_path = '~/.config/matugen/templates/alacritty-ui.toml'
+output_path = '~/.config/alacritty/theme-ui.toml'
+
+[templates.dunst]
+input_path = '~/.config/matugen/templates/dunstrc'
+output_path = '~/.config/dunst/dunstrc'
+
+[templates.rofi]
+input_path = '~/.config/matugen/templates/rofi.rasi'
+output_path = '~/.config/rofi/config.rasi'
+
+[templates.gtk3]
+input_path = '~/.config/matugen/templates/gtk.css'
+output_path = '~/.config/gtk-3.0/gtk.css'
+
+[templates.gtk4]
+input_path = '~/.config/matugen/templates/gtk.css'
+output_path = '~/.config/gtk-4.0/gtk.css'
+
+[templates.lock_color]
+input_path = '~/.config/matugen/templates/lock-color'
+output_path = '~/.cache/furros-theme/lock-color'

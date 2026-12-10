@@ -1,0 +1,10 @@
+# FurrOS dynamic theming — ANSI palette for terminals.
+# UI colors come from matugen; this only supplies color0..color15.
+backend = "fastresize"
+color_space = "lchansi"
+palette = "ansidark16"
+check_contrast = true
+
+[templates]
+kitty_ansi = { template = 'kitty-ansi.conf', target = '~/.config/kitty/theme-ansi.conf' }
+alacritty_ansi = { template = 'alacritty-ansi.toml', target = '~/.config/alacritty/theme-ansi.toml' }

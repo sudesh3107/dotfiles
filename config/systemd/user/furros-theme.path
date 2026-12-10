@@ -1,0 +1,12 @@
+[Unit]
+Description=Re-theme the desktop when the wallpaper changes
+
+[Path]
+PathChanged=%h/.config/furros/wallpaper.conf
+PathChanged=%h/.config/furros/wallpaper.jpg
+PathChanged=%h/.config/furros/current.png
+PathChanged=/usr/share/backgrounds/furros/current.png
+Unit=furros-theme.service
+
+[Install]
+WantedBy=default.target

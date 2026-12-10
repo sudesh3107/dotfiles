@@ -1,0 +1,7 @@
+[Unit]
+Description=Generate the FurrOS palette from the current wallpaper
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/furros-theme
+Nice=10

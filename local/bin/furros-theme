@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# furros-theme [IMAGE] — derive the whole desktop palette from IMAGE.
+# With no argument it uses the active wallpaper.
+# UI colors come from matugen; terminal ANSI colors come from wallust.
+set -uo pipefail
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+
+CFG_MATUGEN=$HOME/.config/matugen/config.toml
+CFG_WALLUST=$HOME/.config/wallust/wallust.toml
+
+log() { printf 'furros-theme: %s\n' "$*" >&2; }
+
+find_bin() { # find_bin NAME [OVERRIDE]
+    local name=$1 override=${2:-}
+    if [[ -n $override ]]; then
+        printf '%s\n' "$override"
+    elif command -v "$name" >/dev/null 2>&1; then
+        command -v "$name"
+    elif [[ -x $HOME/.local/bin/$name ]]; then
+        printf '%s\n' "$HOME/.local/bin/$name"
+    fi
+}
+MATUGEN=$(find_bin matugen "${MATUGEN:-}")
+WALLUST=$(find_bin wallust "${WALLUST:-}")
+
+wall=${1:-}
+if [[ -z $wall && -f $HOME/.config/furros/wallpaper.conf ]]; then
+    # shellcheck disable=SC1091
+    . "$HOME/.config/furros/wallpaper.conf"
+    wall=${WALLPAPER:-}
+    [[ -n $wall && -f $wall ]] || wall=
+fi
+if [[ -z $wall && -e /usr/share/backgrounds/furros/current.png ]]; then
+    wall=$(readlink -f /usr/share/backgrounds/furros/current.png 2>/dev/null || true)
+fi
+if [[ -z $wall && -f $HOME/.config/furros/wallpaper.jpg ]]; then
+    wall=$HOME/.config/furros/wallpaper.jpg
+fi
+if [[ -z $wall && -f $HOME/.config/furros/current.png ]]; then
+    wall=$HOME/.config/furros/current.png
+fi
+[[ -n $wall && -f $wall ]] || { log "no wallpaper found"; exit 1; }
+
+[[ -n $MATUGEN && -x $MATUGEN ]] || { log "matugen not found (install it or set MATUGEN=/path/to/matugen)"; exit 1; }
+[[ -n $WALLUST && -x $WALLUST ]] || { log "wallust not found (install it or set WALLUST=/path/to/wallust)"; exit 1; }
+[[ -f $CFG_MATUGEN ]] || { log "missing $CFG_MATUGEN"; exit 1; }
+[[ -f $CFG_WALLUST ]] || { log "missing $CFG_WALLUST"; exit 1; }
+
+mkdir -p \
+    "$HOME/.config/i3/theme" \
+    "$HOME/.config/kitty" \
+    "$HOME/.config/alacritty" \
+    "$HOME/.config/dunst" \
+    "$HOME/.config/rofi" \
+    "$HOME/.config/gtk-3.0" \
+    "$HOME/.config/gtk-4.0" \
+    "$HOME/.config/i3status-rust/themes" \
+    "$HOME/.cache/furros-theme"
+
+log "palette from: $wall"
+"$MATUGEN" image "$wall" --mode dark --type scheme-content --prefer saturation -c "$CFG_MATUGEN" -q \
+    || { log "matugen failed"; exit 1; }
+"$WALLUST" run "$wall" -s -q -C "$CFG_WALLUST" \
+    || { log "wallust failed"; exit 1; }
+
+# --- live reloads ------------------------------------------------------------
+# kitty reloads its config on SIGUSR1.
+if pgrep -x kitty >/dev/null 2>&1; then
+    pkill -USR1 -x kitty >/dev/null 2>&1 || true
+fi
+# dunst re-reads dunstrc.
+if pgrep -x dunst >/dev/null 2>&1; then
+    dunstctl reload >/dev/null 2>&1 || true
+fi
+# alacritty reloads changed config files by itself.
+
+# i3bar / i3status-rs / window borders only pick up the new files on restart.
+if pgrep -x i3 >/dev/null 2>&1; then
+    i3-msg restart >/dev/null 2>&1 || true
+fi
+
+log "done"

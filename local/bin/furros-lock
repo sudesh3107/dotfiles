@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Lock with the wallpaper-derived background color (written by furros-theme).
+color=$(cat "$HOME/.cache/furros-theme/lock-color" 2>/dev/null || true)
+[[ -n $color ]] || color=110e0a
+exec i3lock -c "$color"

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Show the keybind cheatsheet (Super+F1) in a floating terminal.
+set -u
+
+file=${XDG_CONFIG_HOME:-$HOME/.config}/furros/keybinds.txt
+[[ -f $file ]] || exit 0
+
+if command -v alacritty >/dev/null 2>&1; then
+    exec alacritty --class rice-keys --title 'Keybinds' -e less -R "$file"
+fi
+if command -v kitty >/dev/null 2>&1; then
+    exec kitty --class rice-keys --title 'Keybinds' less -R "$file"
+fi
+exec xdg-open "$file"

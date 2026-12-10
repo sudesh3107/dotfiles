@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Start picom once, using ~/.config/picom.conf.
+# On FurrOS this defers to furros-picom, which adds a software-GL fallback.
+set -u
+
+if command -v furros-picom >/dev/null 2>&1 && [[ -e /etc/furros/settings.conf ]]; then
+    exec furros-picom
+fi
+
+pgrep -x picom >/dev/null 2>&1 && exit 0
+exec picom -b

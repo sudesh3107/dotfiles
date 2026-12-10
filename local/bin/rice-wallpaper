@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Set the desktop wallpaper.
+# On FurrOS this defers to furros-wallpaper, which also supports live wallpapers.
+set -u
+
+conf=${XDG_CONFIG_HOME:-$HOME/.config}/furros/wallpaper.conf
+if [[ -f $conf ]]; then
+    # shellcheck disable=SC1090
+    . "$conf"
+fi
+
+if command -v furros-wallpaper >/dev/null 2>&1 && [[ -e /usr/share/backgrounds/furros/current.png ]]; then
+    exec furros-wallpaper
+fi
+
+wall=${WALLPAPER:-}
+[[ -n $wall && -f $wall ]] || wall=${XDG_CONFIG_HOME:-$HOME/.config}/furros/wallpaper.jpg
+if [[ ! -f $wall ]]; then
+    printf 'rice-wallpaper: no wallpaper at %s\n' "$wall" >&2
+    exit 1
+fi
+
+exec feh --no-fehbg --bg-fill "$wall"

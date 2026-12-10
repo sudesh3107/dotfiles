@@ -1,0 +1,36 @@
+FurrOS i3 · keybinds
+====================
+
+Windows
+  Super+Return              terminal (alacritty)
+  Super+D  /  Super+Space   app launcher (rofi)
+  Super+E                   file manager (thunar)
+  Super+Q                   close window
+  Super+F                   fullscreen
+  Super+V                   toggle floating
+  Super+L                   lock screen
+  Super+F1                  this cheatsheet
+
+Session
+  Super+Shift+C             reload i3
+  Super+Shift+R             restart i3
+  Super+Shift+E             exit i3
+
+Layout
+  Super+Arrows              focus window
+  Super+Shift+Arrows        move window
+  Super+B / Super+N         split horizontal / vertical
+  Super+W                   tabbed layout
+  Super+S                   toggle split layout
+  Super+R                   resize mode (arrows, Esc to leave)
+  Super+1..9                workspace
+  Super+Shift+1..9          move window to workspace
+
+Screenshots
+  Print                     select area -> clipboard
+  Shift+Print               full screen -> ~/Pictures
+
+Media
+  XF86AudioRaise/Lower/Mute volume (wpctl)
+  XF86AudioPlay/Next/Prev   playerctl
+  XF86MonBrightnessUp/Down  brightness (brightnessctl)

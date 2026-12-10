@@ -1,0 +1,6 @@
+# Wallpaper used by rice-wallpaper (feh) and furros-theme.
+# The installer copies the bundled image to this path.
+WALLPAPER=$HOME/.config/furros/wallpaper.jpg
+
+# FurrOS only: optional live wallpaper played under the windows.
+#WALLPAPER_VIDEO=$HOME/Videos/wallpaper.mp4

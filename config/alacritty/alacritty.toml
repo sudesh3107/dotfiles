@@ -1,0 +1,12 @@
+# colors generated from the wallpaper by furros-theme
+[general]
+import = ["~/.config/alacritty/theme-ui.toml", "~/.config/alacritty/theme-ansi.toml"]
+live_config_reload = true
+
+[window]
+padding = { x = 12, y = 10 }
+opacity = 0.92
+
+[font]
+normal = { family = "JetBrains Mono" }
+size = 11.5
